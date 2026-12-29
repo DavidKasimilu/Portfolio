@@ -29,8 +29,16 @@ header{background:var(--violet);color:#fff}
 .ribbon span:nth-child(even){color:var(--amber)}
 @keyframes slide{to{transform:translateX(-50%)}}
 .violet{background:var(--violet);color:#fff}.coral{background:var(--coral);color:#14122B}.amber{background:var(--amber);color:#14122B}.ink{background:#2A2650;color:#fff}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.tiles article{padding:1.8rem;border-radius:20px}.wide{grid-column:span 2}
+h2{font:400 clamp(2.8rem,8vw,6rem)/1 Anton,'Oswald',Impact,sans-serif;text-transform:uppercase}
+.lede{margin-bottom:1.5rem}
+.services{list-style:none;border-top:2px solid}
+.services li{border-bottom:2px solid}
+.row{display:grid;grid-template-columns:3fr 2fr auto;gap:1.5rem;align-items:center;padding:1.8rem 1rem;text-decoration:none;background:linear-gradient(var(--fill),var(--fill)) left/0 100% no-repeat;transition:background-size .45s,color .3s,padding .3s}
+.row h3{font:400 clamp(1.7rem,4vw,3.2rem)/1.05 Anton,'Oswald',Impact,sans-serif;text-transform:uppercase}
+.go{font-size:2rem;transition:rotate .3s}
+.row:hover,.row:focus-visible{background-size:100% 100%;color:var(--on);padding-inline:2rem}
+.row:hover .go,.row:focus-visible .go{rotate:45deg}
+.violet-fill{--fill:var(--violet);--on:#fff}.coral-fill{--fill:var(--coral);--on:#14122B}.amber-fill{--fill:var(--amber);--on:#14122B}.ink-fill{--fill:#2A2650;--on:#fff}
 .project{padding:2.5rem;border-radius:24px;margin-bottom:2rem;scroll-margin-top:1rem}
 .project .note{display:block;color:inherit}
 .project h3{font:400 clamp(2.2rem,5vw,3.8rem)/1.05 Anton,'Oswald',Impact,sans-serif;text-transform:uppercase;margin-bottom:.6rem}
@@ -53,13 +61,25 @@ figure img{position:relative;width:100%;height:100%;object-fit:cover;object-posi
 .view figure{aspect-ratio:1365/630;border-radius:0}
 .phone{position:absolute;right:-1rem;bottom:-1.5rem;width:17%;aspect-ratio:9/19;border:6px solid var(--ink);border-radius:22px;box-shadow:0 16px 36px rgba(14,12,32,.45)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}.gallery figure{aspect-ratio:4/5}
-.steps{list-style:none;counter-reset:s;position:relative;max-width:40rem}
-.steps::before{content:"";position:absolute;left:1.1rem;top:0;bottom:0;width:4px;background:var(--violet);transform-origin:top;transition:transform 1.6s}
-.js .steps::before{transform:scaleY(0)}.js .steps.drawn::before{transform:none}
-.steps li{counter-increment:s;position:relative;padding:0 0 2rem 4rem}
-.steps li::before{content:counter(s);position:absolute;left:0;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--amber);color:#14122B;display:grid;place-items:center;font-weight:600}
-.about{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;align-items:center}.about figure{aspect-ratio:4/5;background:var(--amber);color:#14122B}
-footer{background:#0E0C20;color:#FAF7F2;text-align:center}footer .note{display:block;color:#FFC145}
-@media(max-width:720px){.project{padding:1.2rem}.phone{right:-.4rem;bottom:-1.2rem;width:24%;border-width:3px;border-radius:12px}.deck{flex-direction:column;align-items:center;margin-top:1.25rem}.card{width:88%;margin:-.4rem 0}.c1{--r:-4deg;--y:0rem}.c2{--r:3deg}.c3{--r:-2deg;--y:0rem}.hint{margin-top:1.5rem}.tiles,.project,.about{grid-template-columns:1fr}.wide{grid-column:auto}.project{padding:1.2rem}nav{gap:.8rem;font-size:.9rem}}
+.steps{list-style:none;max-width:52rem;margin-inline:auto}
+.steps li{position:sticky;top:calc(1rem + var(--n)*3.4rem);min-height:15rem;padding:1rem 2rem 2rem;border-radius:22px;margin-bottom:2rem;box-shadow:0 -8px 24px rgba(14,12,32,.22)}
+.steps h3{font-size:1.5rem;display:flex;gap:1rem;align-items:baseline;margin-bottom:1.5rem}
+.steps h3 span{font:400 2rem/1 Anton,'Oswald',Impact,sans-serif}
+.steps p{font-size:1.25rem;max-width:32rem}.steps .note{color:inherit;display:block;margin-top:1rem}
+@media(max-height:620px){.steps li{position:static}}
+.about{display:grid;grid-template-columns:2fr 3fr;gap:4rem;align-items:center}
+.portrait{text-align:center}.portrait figure{aspect-ratio:4/5;background:var(--amber);color:#14122B;rotate:-3deg;box-shadow:14px 14px 0 var(--violet);transition:rotate .3s}
+.portrait:hover figure{rotate:0deg}.portrait .note{margin-top:1.8rem}
+.years{display:flex;align-items:center;gap:1.2rem;font:700 clamp(1.2rem,2.5vw,1.8rem)/1.25 'Space Grotesk',system-ui,sans-serif;margin-bottom:1.5rem}
+.years b{font:400 clamp(6rem,14vw,11rem)/1 Anton,'Oswald',Impact,sans-serif;color:var(--coral)}
+footer{background:var(--violet);color:#fff;text-align:center;padding-block:5rem 2.5rem}
+footer h2{font:700 clamp(1.4rem,3vw,2rem)/1.2 'Space Grotesk',system-ui,sans-serif;text-transform:none}
+.hello{display:inline-flex;align-items:center;gap:.25em;font:400 clamp(3.6rem,14vw,12rem)/1.1 Anton,'Oswald',Impact,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--amber);white-space:nowrap}
+.hello i{font-style:normal;font-size:.55em;transition:rotate .3s,translate .3s}.hello:hover i,.hello:focus-visible i{rotate:45deg;translate:.15em 0}
+footer .note{display:block;color:#fff;margin-bottom:3rem}
+.ways{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem 2.5rem;border-top:2px solid rgba(255,255,255,.3);padding-top:1.8rem}
+.js .reveal{transition:opacity .7s,translate .7s}.js .reveal:not(.seen){opacity:0;translate:0 2rem}
+.gallery figure:nth-child(odd){rotate:-2deg}.gallery figure:nth-child(even){rotate:2deg;margin-top:2rem}.gallery figure{transition:rotate .3s,scale .3s}.gallery figure:hover{rotate:0deg;scale:1.04}
+@media(max-width:720px){.project{padding:1.2rem}.phone{right:-.4rem;bottom:-1.2rem;width:24%;border-width:3px;border-radius:12px}.deck{flex-direction:column;align-items:center;margin-top:1.25rem}.card{width:88%;margin:-.4rem 0}.c1{--r:-4deg;--y:0rem}.c2{--r:3deg}.c3{--r:-2deg;--y:0rem}.hint{margin-top:1.5rem}.about{grid-template-columns:1fr;gap:2.5rem}.row{grid-template-columns:1fr auto;padding-inline:.25rem;gap:.4rem 1rem}.row p{grid-row:2}.row .go{grid-column:2;grid-row:1}.row:hover,.row:focus-visible{padding-inline:1rem}.steps li{padding-inline:1.3rem}.steps h3{font-size:1.2rem}.project{padding:1.2rem}nav{gap:.8rem;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .ribbon-wrap{overflow-x:clip;position:relative;z-index:3;margin-top:-1.8rem}
