@@ -1,6 +1,8 @@
 // Hide missing images so the file-name placeholder shows
 document.querySelectorAll('figure img').forEach(img => {
-  const hide = () => img.style.display = 'none';
+  // A missing phone screenshot hides its whole frame
+  const phone = img.closest('.phone');
+  const hide = () => (phone || img).style.display = 'none';
   img.addEventListener('error', hide);
   if (img.complete && !img.naturalWidth) hide();
 });
@@ -11,3 +13,11 @@ if ('IntersectionObserver' in window) {
     if (entries[0].isIntersecting) { steps.classList.add('drawn'); o.disconnect(); }
   }, { threshold: 0.15 }).observe(steps);
 } else steps.classList.add('drawn');
+// Turn each sketch into its screenshot when it scrolls into view
+const views = document.querySelectorAll('.view');
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+  }), { threshold: 0.5 });
+  views.forEach(v => seen.observe(v));
+} else views.forEach(v => v.classList.add('seen'));
