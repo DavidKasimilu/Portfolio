@@ -7,9 +7,9 @@
 - [x] Animations: hero sketch-to-colour (on load), process line (on scroll), button lift (on hover); off for reduced motion
 
 ## Images (put in the images folder, exact names, lower case)
-- [ ] david-about.jpg: your photo, portrait 4:5, about 1000x1250
-- [ ] doxa-desktop.jpg (1600x1000) and doxa-phone.jpg (screenshot of phone view)
-- [ ] nia-desktop.jpg and nia-phone.jpg
+- [x] david-about.jpg: your photo, portrait 4:5, about 1000x1250
+- [x] doxa-desktop.jpg (1600x1000) and doxa-phone.jpg (screenshot of phone view)
+- [x] nia-desktop.jpg and nia-phone.jpg
 - [ ] design-1.jpg to design-4.jpg: portrait 4:5
 
 Use demo data in screenshots. Get permission for client work.
