@@ -10,7 +10,6 @@
 - [ ] david-about.jpg: your photo, portrait 4:5, about 1000x1250
 - [ ] doxa-desktop.jpg (1600x1000) and doxa-phone.jpg (screenshot of phone view)
 - [ ] nia-desktop.jpg and nia-phone.jpg
-- [ ] quicksell-desktop.jpg and quicksell-phone.jpg
 - [ ] design-1.jpg to design-4.jpg: portrait 4:5
 
 Use demo data in screenshots. Get permission for client work.
