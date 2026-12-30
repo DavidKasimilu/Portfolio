@@ -1,4 +1,4 @@
-// Hide missing images so the file-name placeholder shows
+// Hide missing images so the file-name placeholder show
 document.querySelectorAll('figure img').forEach(img => {
   // A missing phone screenshot hides its whole frame
   const phone = img.closest('.phone');
