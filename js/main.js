@@ -28,3 +28,56 @@ if ('IntersectionObserver' in window) {
   }), { threshold: 0.5 });
   views.forEach(v => seen.observe(v));
 } else views.forEach(v => v.classList.add('seen'));
+
+// Keep a tall project card fully readable before the next one covers it
+const cards = document.querySelectorAll('#work .project');
+const stick = () => cards.forEach(c => c.style.setProperty('--stick', Math.min(16, innerHeight - c.offsetHeight - 16) + 'px'));
+addEventListener('resize', stick);
+addEventListener('load', stick);
+stick();
+// Coloured circle that follows the mouse
+const dot = document.body.appendChild(document.createElement('div'));
+dot.className = 'dot';
+dot.setAttribute('aria-hidden', 'true');
+// First match wins, so the project cards come before the Work section
+const colours = [['#nia', '#FFC145'], ['#doxa', '#5B3DF5'], ['.hero', '#FFC145'], ['#work', '#5B3DF5'], ['#services', '#FF6B4A'], ['#graphics', '#FFC145'], ['#process', '#FF6B4A'], ['#about', '#FFC145'], ['footer', '#FF6B4A']];
+let x = 0, y = 0;
+const paint = () => {
+  const under = document.elementFromPoint(x, y);
+  const match = under && colours.find(([s]) => under.closest(s));
+  if (match) dot.style.setProperty('--dot', match[1]);
+};
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  x = e.clientX; y = e.clientY;
+  dot.style.translate = x + 'px ' + y + 'px';
+  dot.classList.add('on');
+  paint();
+});
+addEventListener('scroll', paint, { passive: true });
+document.documentElement.addEventListener('mouseleave', () => dot.classList.remove('on'));
+// Reveal text word by word when it comes into view
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('words-in');
+    watcher.unobserve(e.target);
+  }));
+  ['.intro', '.about'].forEach(area => {
+    let i = 0;
+    document.querySelectorAll(area + ' p:not(:has(.btn))').forEach(p => {
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      texts.forEach(node => node.replaceWith(...node.textContent.split(/(\s+)/).map(part => {
+        if (!part.trim()) return part;
+        const span = document.createElement('span');
+        span.className = 'wd';
+        span.style.setProperty('--i', i++);
+        span.textContent = part;
+        return span;
+      })));
+      watcher.observe(p);
+    });
+  });
+}
