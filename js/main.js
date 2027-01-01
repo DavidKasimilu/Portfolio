@@ -96,6 +96,33 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   const src = document.createElement('canvas'), s = src.getContext('2d', { willReadFrequently: true });
   const wordsOut = document.querySelector('.screen .words');
   // The headline and paragraph go through the same lens as the name
+  const tagOut = document.querySelector('.screen .tagc');
+  let leadEdge = .6, shown, tagFrame;
+  // Corner name: right edge lines up with the headline, letters rise one by one
+  const tag = now => {
+    cancelAnimationFrame(tagFrame);
+    const t = still ? 9e9 : now - shown - 4800;
+    const f = (u, v) => 1 - bend * (1 - (u * u + v * v) / 2);
+    let edge = leadEdge;
+    for (let i = 0; i < 8; i++) edge = leadEdge / f(edge, -.05);
+    const v = -.6, k = f(edge, v), px = w * .036, name = 'DAVID NKEPE';
+    const base = (v * k + 1) * h / 2 + px * .4;
+    s.clearRect(0, 0, w, h);
+    s.font = px + 'px Anton, Impact, sans-serif';
+    s.fillStyle = '#FFC145';
+    let x = (edge * k + 1) * w / 2 - s.measureText(name).width;
+    s.save(); s.beginPath(); s.rect(0, base - px, w, px * 1.08); s.clip();
+    [...name].forEach((c, i) => {
+      const p = Math.min(1, Math.max(0, (t - i * 60) / 500));
+      if (p) s.fillText(c, x, base + (1 - p) ** 3 * px * 1.1);
+      x += s.measureText(c).width;
+    });
+    s.restore();
+    const from = new Uint32Array(s.getImageData(0, 0, w, h).data.buffer), to = new Uint32Array(img.data.buffer);
+    for (let n = 0; n < map.length; n++) to[n] = map[n] < 0 ? 0 : from[map[n]];
+    tagOut.getContext('2d').putImageData(img, 0, 0);
+    if (t < 1200) tagFrame = requestAnimationFrame(tag);
+  };
   const words = () => {
     wordsOut.width = w; wordsOut.height = h;
     s.clearRect(0, 0, w, h);
@@ -113,6 +140,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
       }
       lines.push({ line, font, px, colour, block });
     });
+    s.font = lines[0].font;
+    leadEdge = Math.max(...lines.filter(l => !l.block).map(l => s.measureText(l.line).width)) / w;
     const gap = w * .025;
     let y = h * .53 - (lines.reduce((t, l) => t + l.px * 1.25, 0) + gap) / 2, last = 0;
     for (const l of lines) {
@@ -165,7 +194,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     ctx.putImageData(img, 0, 0);
     if (t < 1300) frame = requestAnimationFrame(draw);
   };
-  const run = () => { cancelAnimationFrame(frame); if (!out.clientWidth) return; size(); words(); frame = requestAnimationFrame(draw); };
+  const run = () => { cancelAnimationFrame(frame); if (!out.clientWidth) return; size(); words(); tagOut.width = w; tagOut.height = h; shown ??= performance.now(); tagFrame = requestAnimationFrame(tag); frame = requestAnimationFrame(draw); };
   Promise.all(['100px Anton', "700 40px 'Space Grotesk'", '400 20px Inter'].map(f => document.fonts.load(f))).finally(() => {
     new ResizeObserver(run).observe(out);
     out.closest('.screen').classList.add('play');

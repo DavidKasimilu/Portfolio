@@ -107,7 +107,6 @@ background:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 2px) 0 0/28px
 .steps li+li::before{content:"";position:absolute;top:-2.2rem;left:50%;height:1.8rem;border-left:3px dashed #FFC145}
 .about{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2.5rem}.portrait{width:min(100%,22rem)}.years{justify-content:center;flex-direction:column;gap:.3rem}.about>div:last-child{max-width:36rem}
 @media(max-width:720px){.hero{grid-template-columns:1fr;grid-template-areas:"name" "intro" "art";align-content:space-between;row-gap:1rem}.intro{padding-bottom:0}.art{max-width:none;width:112%;margin-left:-6%}nav{gap:1.4rem}}
-@media(min-width:721px){.art{transform:scaleX(-1)}}
 .portrait{aspect-ratio:1;width:min(100%,22rem);border-radius:50%;overflow:hidden;rotate:0deg;transform:none;padding:0;box-shadow:.8rem .8rem 0 var(--violet)}.portrait img{width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .ribbon-wrap{overflow-x:clip;position:relative;z-index:3;margin-top:-1.8rem}
@@ -240,10 +239,9 @@ background:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 2px) 0 0/28px
 .screen .words{display:block;opacity:1}
 .js .say{opacity:0}
 .js .screen:not(.play) .words{opacity:0}
-.play canvas:not(.words){animation:glitch-out .45s 2.5s steps(1) both}
+.play canvas:not(.words):not(.tagc){animation:glitch-out .45s 3.5s steps(1) both}
 .play .say{animation:none}
-.play .words{animation:on .01s 2.95s both,jolt .45s 2.95s steps(1)}
-.play .tag{animation:on .4s 3.8s both}
+.play .words{animation:on .01s 3.95s both,jolt .45s 3.95s steps(1)}
 }
 @keyframes glitch-out{
 0%{opacity:1}
@@ -255,3 +253,7 @@ background:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 2px) 0 0/28px
 /* Wider shoulders, same head size (canvas is 2460 wide, was 1990) */
 .hero .art{width:138.5%;margin-inline:-19.25%}
 @media(min-width:901px){.hero .art{width:142%;margin-inline:-36% -6%}}
+
+/* Corner name: drawn through the lens */
+.screen .tagc{display:none}
+@media(min-width:901px){.screen .tag{display:none}.screen .tagc{display:block;opacity:1}}
