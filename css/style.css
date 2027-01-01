@@ -257,3 +257,4 @@ background:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 2px) 0 0/28px
 /* Corner name: drawn through the lens */
 .screen .tagc{display:none}
 @media(min-width:901px){.screen .tag{display:none}.screen .tagc{display:block;opacity:1}}
+.play .tagc{animation:none}
