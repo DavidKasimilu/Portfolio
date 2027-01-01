@@ -230,3 +230,24 @@ background:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 2px) 0 0/28px
 50%{translate:-3px 2px;clip-path:inset(0);filter:drop-shadow(3px 0 #FF6B4A) drop-shadow(-3px 0 #3ff)}
 75%{translate:3px -1px;clip-path:inset(30% 0 30% 0);filter:none}
 100%{translate:0;clip-path:inset(0);filter:none}}
+
+/* Complete shoulders */
+.hero .art{width:115%;margin-inline:-7.5%;pointer-events:none}
+@media(max-width:900px){.hero .art{width:112%;max-width:none;margin-inline:-6%}}
+/* PC screen: name glitches away, fish-eye text glitches in */
+.screen .words{display:none}
+@media(min-width:901px){
+.screen .words{display:block;opacity:1}
+.js .say{opacity:0}
+.js .screen:not(.play) .words{opacity:0}
+.play canvas:not(.words){animation:glitch-out .45s 2.5s steps(1) both}
+.play .say{animation:none}
+.play .words{animation:on .01s 2.95s both,jolt .45s 2.95s steps(1)}
+.play .tag{animation:on .4s 3.8s both}
+}
+@keyframes glitch-out{
+0%{opacity:1}
+20%{opacity:1;translate:-7px 0;clip-path:inset(10% 0 55% 0);filter:drop-shadow(4px 0 #FF6B4A) drop-shadow(-4px 0 #3ff)}
+45%{opacity:1;translate:8px 0;clip-path:inset(55% 0 12% 0);filter:drop-shadow(-5px 0 #FF6B4A) drop-shadow(5px 0 #3ff)}
+70%{opacity:1;translate:-4px 2px;clip-path:inset(40% 0 35% 0)}
+100%{opacity:0}}

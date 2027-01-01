@@ -94,6 +94,38 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 (() => {
   const out = document.querySelector('.screen canvas'), ctx = out.getContext('2d');
   const src = document.createElement('canvas'), s = src.getContext('2d', { willReadFrequently: true });
+  const wordsOut = document.querySelector('.screen .words');
+  // The headline and paragraph go through the same lens as the name
+  const words = () => {
+    wordsOut.width = w; wordsOut.height = h;
+    s.clearRect(0, 0, w, h);
+    s.textAlign = 'center'; s.textBaseline = 'middle';
+    const lines = [];
+    [['.say .lead', "700 ", w * .045, "'Space Grotesk', sans-serif", '#fff', .66],
+     ['.say p:last-child', "400 ", w * .027, 'Inter, sans-serif', '#FFC145', .62]].forEach(([sel, weight, px, family, colour, max], block) => {
+      const font = weight + px + 'px ' + family;
+      s.font = font;
+      let line = '';
+      for (const word of document.querySelector(sel).textContent.trim().split(/\s+/)) {
+        const next = line ? line + ' ' + word : word;
+        if (line && s.measureText(next).width > w * max) { lines.push({ line, font, px, colour, block }); line = word; }
+        else line = next;
+      }
+      lines.push({ line, font, px, colour, block });
+    });
+    const gap = w * .025;
+    let y = h * .53 - (lines.reduce((t, l) => t + l.px * 1.25, 0) + gap) / 2, last = 0;
+    for (const l of lines) {
+      if (l.block !== last) { y += gap; last = l.block; }
+      s.font = l.font; s.fillStyle = l.colour;
+      s.fillText(l.line, w / 2, y + l.px * .62);
+      y += l.px * 1.25;
+    }
+    const from = new Uint32Array(s.getImageData(0, 0, w, h).data.buffer), to = new Uint32Array(img.data.buffer);
+    for (let n = 0; n < map.length; n++) to[n] = map[n] < 0 ? 0 : from[map[n]];
+    wordsOut.getContext('2d').putImageData(img, 0, 0);
+    s.textAlign = 'start'; s.textBaseline = 'alphabetic';
+  };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bend = .3; // higher = stronger fish eye
   let w, h, map, img, start, frame;
@@ -133,8 +165,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     ctx.putImageData(img, 0, 0);
     if (t < 1300) frame = requestAnimationFrame(draw);
   };
-  const run = () => { cancelAnimationFrame(frame); if (!out.clientWidth) return; size(); frame = requestAnimationFrame(draw); };
-  document.fonts.load('100px Anton').finally(() => {
+  const run = () => { cancelAnimationFrame(frame); if (!out.clientWidth) return; size(); words(); frame = requestAnimationFrame(draw); };
+  Promise.all(['100px Anton', "700 40px 'Space Grotesk'", '400 20px Inter'].map(f => document.fonts.load(f))).finally(() => {
     new ResizeObserver(run).observe(out);
     out.closest('.screen').classList.add('play');
   });
