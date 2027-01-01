@@ -81,3 +81,60 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     });
   });
 }
+
+// Mobile menu
+const burger = document.querySelector('.burger'), menu = document.querySelector('.menu');
+const setMenu = open => { burger.setAttribute('aria-expanded', open); menu.classList.toggle('open', open); };
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('.burger, .menu')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+// TV name: letters rise one by one, then are bent through a fish-eye lens
+(() => {
+  const out = document.querySelector('.screen canvas'), ctx = out.getContext('2d');
+  const src = document.createElement('canvas'), s = src.getContext('2d', { willReadFrequently: true });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bend = .3; // higher = stronger fish eye
+  let w, h, map, img, start, frame;
+  const size = () => {
+    w = src.width = out.width = out.clientWidth * 2;
+    h = src.height = out.height = out.clientHeight * 2;
+    img = ctx.createImageData(w, h);
+    map = new Int32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = 2 * x / w - 1, v = 2 * y / h - 1, f = 1 - bend * (1 - (u * u + v * v) / 2);
+      const sx = Math.round((u * f + 1) * w / 2), sy = Math.round((v * f + 1) * h / 2);
+      map[y * w + x] = sx >= 0 && sx < w && sy >= 0 && sy < h ? sy * w + sx : -1;
+    }
+  };
+  const draw = now => {
+    start ??= now;
+    const t = still ? 9e9 : now - start;
+    s.clearRect(0, 0, w, h);
+    s.font = '100px Anton, Impact, sans-serif';
+    const px = Math.min(72 * w / s.measureText('DAVID').width, h * .4);
+    s.font = px + 'px Anton, Impact, sans-serif';
+    s.fillStyle = '#FFC145';
+    let i = 0;
+    ['DAVID', 'NKEPE'].forEach((word, row) => {
+      const base = h / 2 + (row ? px * .94 : -px * .08);
+      let x = (w - s.measureText(word).width) / 2;
+      s.save(); s.beginPath(); s.rect(0, base - px * .92, w, px * .96); s.clip();
+      for (const c of word) {
+        const p = Math.min(1, Math.max(0, (t - i++ * 60) / 700));
+        s.fillText(c, x, base + (1 - p) ** 3 * px);
+        x += s.measureText(c).width;
+      }
+      s.restore();
+    });
+    const from = new Uint32Array(s.getImageData(0, 0, w, h).data.buffer), to = new Uint32Array(img.data.buffer);
+    for (let n = 0; n < map.length; n++) to[n] = map[n] < 0 ? 0 : from[map[n]];
+    ctx.putImageData(img, 0, 0);
+    if (t < 1300) frame = requestAnimationFrame(draw);
+  };
+  const run = () => { cancelAnimationFrame(frame); if (!out.clientWidth) return; size(); frame = requestAnimationFrame(draw); };
+  document.fonts.load('100px Anton').finally(() => {
+    new ResizeObserver(run).observe(out);
+  });
+})();
