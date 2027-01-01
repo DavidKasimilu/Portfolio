@@ -136,5 +136,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   const run = () => { cancelAnimationFrame(frame); if (!out.clientWidth) return; size(); frame = requestAnimationFrame(draw); };
   document.fonts.load('100px Anton').finally(() => {
     new ResizeObserver(run).observe(out);
+    out.closest('.screen').classList.add('play');
   });
 })();
