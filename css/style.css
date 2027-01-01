@@ -212,3 +212,21 @@ background:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 2px) 0 0/28px
 50%{translate:-4px 2px;clip-path:inset(0);text-shadow:3px 0 #FF6B4A,-3px 0 #3ff}
 75%{translate:3px -1px;clip-path:inset(30% 0 30% 0)}
 100%{translate:0;clip-path:inset(0);text-shadow:none}}
+
+/* Button and location share the TV's left edge */
+@media(min-width:901px){
+.hero{--tvw:min(48rem,max(34rem,calc((100svh - 12rem)*1.54)))}
+.hero .tv,.hero .intro{width:100%;max-width:var(--tvw);margin-inline:auto;justify-self:center}
+.hero .intro{text-align:left;padding-inline:0}
+}
+/* Mobile hero only: left-aligned text, one glitch on the name */
+@media(max-width:900px){
+.hero .intro{text-align:left;justify-self:stretch}
+.play canvas{animation:jolt .45s 1.4s steps(1)}
+}
+@keyframes jolt{
+0%{translate:-6px 0;clip-path:inset(10% 0 55% 0);filter:drop-shadow(4px 0 #FF6B4A) drop-shadow(-4px 0 #3ff)}
+25%{translate:6px 0;clip-path:inset(55% 0 12% 0);filter:drop-shadow(-4px 0 #FF6B4A) drop-shadow(4px 0 #3ff)}
+50%{translate:-3px 2px;clip-path:inset(0);filter:drop-shadow(3px 0 #FF6B4A) drop-shadow(-3px 0 #3ff)}
+75%{translate:3px -1px;clip-path:inset(30% 0 30% 0);filter:none}
+100%{translate:0;clip-path:inset(0);filter:none}}
