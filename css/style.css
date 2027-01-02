@@ -51,9 +51,9 @@ h2{font:700 clamp(2.8rem,8vw,6rem)/1 'Space Grotesk',system-ui,sans-serif;text-t
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--coral)}.bar i:nth-child(2){background:var(--amber)}.bar i:nth-child(3){background:var(--violet);margin-right:.6rem}
 .view{position:relative}
 .view figure{aspect-ratio:1365/630;border-radius:0}
-.sketch{position:absolute;inset:0;background:#FAF7F2;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 4fr 3fr;gap:5%;padding:5%;clip-path:inset(0 0 0 100%);transition:clip-path 1.4s .35s ease-in-out}
-.sketch *{border:2px dashed #8b87a8;border-radius:8px}.sketch i,.sketch b{grid-column:1/-1}
-.js .view:not(.seen) .sketch{clip-path:inset(0)}
+
+
+.js .view:not(.seen) 
 figure{position:relative;background:var(--card);color:var(--text);border-radius:12px;overflow:hidden;aspect-ratio:16/10}
 figure::before{content:attr(data-file);position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;text-align:center;padding:.3rem}
 figure img{position:relative;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -79,7 +79,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .name{grid-area:name;align-self:end;justify-content:flex-start;flex-direction:column;font-size:clamp(4.2rem,10vw,9rem)}
 .intro{grid-area:intro;display:block;margin:0;align-self:start;padding-bottom:4rem}.intro .btn{margin-top:1rem}
 .art{grid-area:art;align-self:end;display:grid;max-width:34rem;width:100%}.art img{grid-area:1/1;width:100%;height:auto;display:block}
-.art .colour{animation:paint 1.8s .9s ease-in-out both}@keyframes paint{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.art .colour{animation:on .01s .6s both,jolt .45s .6s steps(1)}
 .hero .note{color:#FFC145;margin-top:1rem}
 h2::after{content:"";display:block;width:min(100%,14rem);height:.9rem;margin-top:.3rem;background:var(--coral);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C50 3 110 2 197 8M20 14c50-5 100-5 150-3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C50 3 110 2 197 8M20 14c50-5 100-5 150-3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 footer h2::after{margin-inline:auto;background:#FFC145}
@@ -313,3 +313,8 @@ h2.tune::before{animation:jolt .45s steps(1)}
 @media(min-width:1600px) and (min-height:800px){
 .hero{--tvw:min(56rem,calc((100svh - 13rem)*1.54));padding-inline:max(2rem,calc((100% - 94rem)/2))}
 }
+
+/* Work screens: black bars, glitch in */
+#work .browser,#work .view,#work .view figure,#work .view img{background-color:#000}
+.js #work .view:not(.seen) figure{opacity:0}
+#work .view.seen figure{animation:jolt .45s steps(1)}
