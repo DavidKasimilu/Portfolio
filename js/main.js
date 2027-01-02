@@ -200,3 +200,9 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     out.closest('.screen').classList.add('play');
   });
 })();
+
+// One glitch on each channel label as it scrolls into view
+const tuner = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('tune'); tuner.unobserve(e.target); }
+}), { threshold: 1 });
+document.querySelectorAll('main section h2, footer h2').forEach(h => tuner.observe(h));
