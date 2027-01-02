@@ -298,3 +298,18 @@ h2.tune::before{animation:jolt .45s steps(1)}
 #work .stage .phone{z-index:5}
 #work .view figure{height:100%;width:100%;aspect-ratio:auto}
 #work .view figure,#work .view img{background:#14122B}
+
+/* Hero layout A: level and balanced (PC) */
+@media(min-width:901px){
+.hero{--tvw:min(48rem,max(34rem,calc((100svh - 10.5rem)*1.54)));grid-template-columns:7fr 4fr;align-content:end;padding-top:1rem}
+.hero .intro{display:flex;align-items:center;gap:1.75rem;padding-block:1rem 2.25rem}
+.hero .intro p{margin:0}
+.hero .art{align-self:end;width:152%;max-width:none;margin-inline:-32% -20%}
+}
+@media(min-width:901px){
+.hero .intro{justify-content:flex-start}
+.hero .intro>p{flex:0 0 auto;width:auto;max-width:none;text-align:left}
+}
+@media(min-width:1600px) and (min-height:800px){
+.hero{--tvw:min(56rem,calc((100svh - 13rem)*1.54));padding-inline:max(2rem,calc((100% - 94rem)/2))}
+}
